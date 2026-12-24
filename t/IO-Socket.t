@@ -4,6 +4,9 @@ use strict;
 use warnings;
 use lib 't/lib';
 
+use SPVM::IO::Socket;
+use SPVM 'IO::Socket';
+
 use SPVM 'TestCase::IO::Socket';
 
 my $api = SPVM::api();
@@ -30,6 +33,10 @@ my $start_memory_blocks_count = $api->get_memory_blocks_count;
   ok(SPVM::TestCase::IO::Socket->connected);
   
   ok(SPVM::TestCase::IO::Socket->atmark);
+}
+
+{
+  is($SPVM::IO::Socket::VERSION, $api->get_version_string('IO::Socket'));
 }
 
 $api->destroy_runtime_permanent_vars;

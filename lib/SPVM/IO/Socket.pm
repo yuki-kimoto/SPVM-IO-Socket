@@ -1,5 +1,7 @@
 package SPVM::IO::Socket;
 
+our $VERSION = "0.270";
+
 1;
 
 =head1 Name

@@ -24,12 +24,11 @@ my %configure_and_runtime_requires = (
 );
 
 WriteMakefile(
-  NAME              => 'SPVM::IO',
-  VERSION_FROM      => 'lib/SPVM/IO.pm', # finds $VERSION
-  PREREQ_PM         => {}, # e.g., Module::Name => 1.1
+  NAME              => 'SPVM::IO::Socket',
+  VERSION_FROM      => 'lib/SPVM/IO/Socket.pm', # finds $VERSION
   LICENSE           => 'mit',
   ($] >= 5.005 ?     ## Add these new keywords supported since 5.005
-    (ABSTRACT_FROM  => 'lib/SPVM/IO.pm', # retrieve abstract from module
+    (ABSTRACT_FROM  => 'lib/SPVM/IO/Socket.pm', # retrieve abstract from module
      AUTHOR         => 'Yuki Kimoto<kimoto.yuki@gmail.com>') : ()),
   test => {TESTS => 't/*.t'},
   clean => {FILES => ".spvm_build"},
@@ -38,8 +37,8 @@ WriteMakefile(
     resources => {
       repository => {
         type => 'git',
-        url  => 'https://github.com/yuki-kimoto/SPVM-IO.git',
-        web  => 'https://github.com/yuki-kimoto/SPVM-IO',
+        url  => 'https://github.com/yuki-kimoto/SPVM-IO-Socket.git',
+        web  => 'https://github.com/yuki-kimoto/SPVM-IO-Socket',
       },
     },
   },
@@ -53,8 +52,8 @@ WriteMakefile(
     'SPVM::Math' => '1.013',
     'SPVM::Go' => '0.087',
     'SPVM::Net::DNS::Native' => '0.003',
-  },
-  TEST_REQUIRES => {
+
+    # Test only
     'SPVM::File::Temp' => '0.029',
   },
 );
