@@ -1,3 +1,3 @@
 # SPVM::IO
 
-<a href="https://metacpan.org/pod/SPVM::IO">SPVM::IO</a>
+<a href="https://metacpan.org/pod/SPVM::IO::Socket">SPVM::IO::Socket</a>
